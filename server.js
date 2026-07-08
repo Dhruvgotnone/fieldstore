@@ -11,6 +11,12 @@ const ordersRouter = require("./routes/orders");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Trust proxy for production environment behind Railway reverse proxy
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
 const SESSION_SECRET = process.env.SESSION_SECRET || (() => {
   console.warn("⚠️  SESSION_SECRET not set — using insecure default. Set it in .env for production.");
   return "fieldstore-insecure-default-secret";
