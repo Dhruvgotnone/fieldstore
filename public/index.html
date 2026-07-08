@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fieldstore — Everyday goods, thoughtfully made</title>
+<meta name="description" content="Shop a curated catalog of bags, electronics, apparel, footwear, and home essentials. Quality goods picked for how they hold up over time." />
+<meta property="og:title" content="Fieldstore — Everyday goods, thoughtfully made" />
+<meta property="og:description" content="Shop a curated catalog of quality everyday goods." />
+<meta property="og:type" content="website" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- Mobile Nav Drawer -->
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <nav class="mobile-nav-drawer">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">✕</button>
+    <a href="/" class="mobile-nav-link"><span class="link-icon">🏠</span> Home</a>
+    <a href="/cart.html" class="mobile-nav-link"><span class="link-icon">🛒</span> Cart</a>
+    <div style="margin-top:16px; padding: 16px; background: var(--ivory); border-radius: var(--radius);">
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:8px;">Promo Code</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--teal);font-weight:500;">FIELD10 — 10% off</div>
+    </div>
+  </nav>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="dot" aria-hidden="true"></span>Fieldstore</a>
+    <div class="header-actions">
+      <div class="search-box" role="search">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off" />
+      </div>
+      <a href="/cart.html" class="cart-link" id="cartBtn" aria-label="View cart">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" aria-label="Welcome to Fieldstore">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">✦ New arrivals · Summer 2026</div>
+      <h1>Goods for the<br><em>everyday</em></h1>
+      <p class="hero-sub">A small, considered catalog — bags, electronics, apparel and home essentials picked for how they hold up over time.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-gold btn-lg">Shop now</a>
+        <a href="#products" class="btn btn-outline-light btn-lg">View all</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-value">8+</span>
+          <span class="hero-stat-label">Curated items</span>
+        </div>
+        <div>
+          <span class="hero-stat-value">4.5★</span>
+          <span class="hero-stat-label">Avg rating</span>
+        </div>
+        <div>
+          <span class="hero-stat-value">Free</span>
+          <span class="hero-stat-label">Ship over ₹2,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-grid" aria-hidden="true">
+      <div class="hero-img-cell">
+        <img src="https://picsum.photos/seed/hero1/400/600" alt="" loading="lazy" />
+      </div>
+      <div class="hero-img-cell">
+        <img src="https://picsum.photos/seed/hero2/300/200" alt="" loading="lazy" />
+      </div>
+      <div class="hero-img-cell">
+        <img src="https://picsum.photos/seed/hero3/300/200" alt="" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="products">
+  <div class="page-head">
+    <div class="eyebrow">Collection · <span id="productCount">8</span> items</div>
+    <h1>Goods for the everyday</h1>
+    <p>A carefully curated selection — bags, electronics, apparel and home essentials picked for quality and longevity.</p>
+  </div>
+
+  <div class="filter-bar">
+    <div class="chip-row" id="categoryChips" role="group" aria-label="Filter by category"></div>
+    <select class="sort-select" id="sortSelect" aria-label="Sort products">
+      <option value="">Sort: Featured</option>
+      <option value="price_asc">Price: Low to High</option>
+      <option value="price_desc">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+    </select>
+  </div>
+
+  <div class="product-grid" id="productGrid" aria-label="Products" aria-live="polite">
+    <!-- Skeleton placeholders -->
+    <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line tall medium"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+    <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line tall medium"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+    <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line tall medium"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+    <div class="skeleton-card"><div class="skeleton-thumb"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line tall medium"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+  </div>
+
+  <!-- Recently Viewed -->
+  <section class="recent-section" id="recentSection" style="display:none;" aria-label="Recently viewed products">
+    <div class="section-head">
+      <h2>Recently Viewed</h2>
+    </div>
+    <div class="recent-grid" id="recentGrid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" class="logo"><span class="dot"></span>Fieldstore</a>
+      <p>A small, considered catalog of everyday goods — built to last, designed with care. Free shipping on orders over ₹2,000.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">📸</a>
+        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+        <a href="#" class="social-link" aria-label="Facebook">👤</a>
+      </div>
+      <div class="newsletter-form" style="margin-top:20px;">
+        <input type="email" class="newsletter-input" placeholder="Your email…" aria-label="Email for newsletter" />
+        <button class="newsletter-btn">Subscribe</button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul class="footer-links">
+        <li><a href="/">All Products</a></li>
+        <li><a href="/?category=Electronics">Electronics</a></li>
+        <li><a href="/?category=Bags">Bags</a></li>
+        <li><a href="/?category=Apparel">Apparel</a></li>
+        <li><a href="/?category=Footwear">Footwear</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul class="footer-links">
+        <li><a href="#">Shipping policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track order</a></li>
+        <li><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Fieldstore. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/index.js"></script>
+</body>
+</html>

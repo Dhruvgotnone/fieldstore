@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout — Fieldstore</title>
+<meta name="description" content="Complete your purchase securely at Fieldstore." />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <nav class="mobile-nav-drawer">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">✕</button>
+    <a href="/" class="mobile-nav-link"><span class="link-icon">🏠</span> Home</a>
+    <a href="/cart.html" class="mobile-nav-link"><span class="link-icon">🛒</span> Cart</a>
+  </nav>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="dot" aria-hidden="true"></span>Fieldstore</a>
+    <div class="header-actions">
+      <a href="/cart.html" class="cart-link" aria-label="View cart">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <a href="/cart.html">Cart</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <span class="breadcrumb-current">Checkout</span>
+  </nav>
+
+  <div class="page-head">
+    <div class="eyebrow">Step 2 of 2</div>
+    <h1>Checkout</h1>
+  </div>
+
+  <!-- Trust badges -->
+  <div class="trust-badges" role="list" aria-label="Security and trust information">
+    <div class="trust-badge" role="listitem">
+      <span class="trust-badge-icon" aria-hidden="true">🔒</span>
+      Secure checkout
+    </div>
+    <div class="trust-badge" role="listitem">
+      <span class="trust-badge-icon" aria-hidden="true">↩️</span>
+      Free 30-day returns
+    </div>
+    <div class="trust-badge" role="listitem">
+      <span class="trust-badge-icon" aria-hidden="true">📦</span>
+      Free ship over ₹2,000
+    </div>
+    <div class="trust-badge" role="listitem">
+      <span class="trust-badge-icon" aria-hidden="true">✅</span>
+      GST inclusive pricing
+    </div>
+  </div>
+
+  <div class="error-banner" id="errorBanner" role="alert" aria-live="assertive">
+    <span aria-hidden="true">⚠️</span>
+    <span id="errorText"></span>
+  </div>
+
+  <div class="checkout-layout">
+    <form id="checkoutForm" novalidate>
+      <div class="form-section">
+        <h3>Shipping details</h3>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required placeholder="Dhruv Sharma" />
+            <span class="field-error" id="nameError">⚠ Please enter your full name.</span>
+          </div>
+          <div class="field full">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com" />
+            <span class="field-error" id="emailError">⚠ Please enter a valid email address.</span>
+          </div>
+          <div class="field full">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="9876543210" inputmode="numeric" maxlength="10" />
+            <span class="field-error" id="phoneError">⚠ Enter a valid 10-digit Indian mobile number.</span>
+            <span class="field-hint">10-digit number starting with 6–9</span>
+          </div>
+          <div class="field full">
+            <label for="address">Street address</label>
+            <input type="text" id="address" name="address" autocomplete="street-address" required placeholder="123, MG Road, Apartment 4B" />
+            <span class="field-error" id="addressError">⚠ Please enter your street address.</span>
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" autocomplete="address-level2" required placeholder="Mumbai" />
+            <span class="field-error" id="cityError">⚠ City is required.</span>
+          </div>
+          <div class="field">
+            <label for="state">State</label>
+            <input type="text" id="state" name="state" autocomplete="address-level1" required placeholder="Maharashtra" />
+            <span class="field-error" id="stateError">⚠ State is required.</span>
+          </div>
+          <div class="field">
+            <label for="zip">PIN code</label>
+            <input type="text" id="zip" name="zip" autocomplete="postal-code" required placeholder="400001" inputmode="numeric" maxlength="6" />
+            <span class="field-error" id="zipError">⚠ Enter a valid 6-digit PIN code.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Payment method</h3>
+        <div class="payment-options" role="radiogroup" aria-label="Payment method">
+          <label class="payment-opt">
+            <input type="radio" name="payment" value="cod" checked aria-label="Cash on delivery" />
+            <span class="payment-opt-icon" aria-hidden="true">💵</span>
+            Cash on delivery
+          </label>
+          <label class="payment-opt">
+            <input type="radio" name="payment" value="card" aria-label="Credit or Debit card (demo)" />
+            <span class="payment-opt-icon" aria-hidden="true">💳</span>
+            Credit / Debit card <em style="color:var(--ink-muted);font-style:normal;font-size:12px;">(demo)</em>
+          </label>
+          <label class="payment-opt">
+            <input type="radio" name="payment" value="upi" aria-label="UPI payment (demo)" />
+            <span class="payment-opt-icon" aria-hidden="true">📱</span>
+            UPI <em style="color:var(--ink-muted);font-style:normal;font-size:12px;">(demo)</em>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="placeOrderBtn">
+        Place order →
+      </button>
+      <p style="font-size:12px;color:var(--ink-muted);text-align:center;margin-top:12px;">
+        By placing this order you agree to our <a href="#" style="color:var(--teal);">terms of service</a>.
+      </p>
+    </form>
+
+    <div class="summary-card" id="checkoutSummary" aria-label="Order summary">
+      <h3>Order summary</h3>
+      <p style="color:var(--ink-soft);font-size:13px;">Loading…</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" class="logo"><span class="dot"></span>Fieldstore</a>
+      <p>Your payment information is always secure and encrypted.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul class="footer-links">
+        <li><a href="#">Shipping policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Fieldstore. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/checkout.js"></script>
+</body>
+</html>
