@@ -128,6 +128,7 @@ async function loadProducts() {
 
     grid.innerHTML = products.map((p, i) => productCard(p, i)).join("");
     attachCardHandlers();
+    observeScrollReveal();
   } catch (err) {
     grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><span class="empty-icon">⚠️</span><div class="display">Couldn't load products</div><p>${err.message}</p></div>`;
   }
@@ -223,6 +224,7 @@ function renderRecentlyViewed() {
       </div>
     </a>
   `).join("");
+  observeScrollReveal();
 }
 
 // ─── Init ─────────────────────────────────────────────────────────────────────

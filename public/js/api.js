@@ -255,8 +255,30 @@ async function initNavbarUser() {
   }
 }
 
+// ─── Scroll-triggered animation observer ──────────────────────────────────────
+function observeScrollReveal() {
+  const cards = document.querySelectorAll(".product-card:not(.reveal-visible)");
+  if (!cards.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        // Add a micro-delay for stagger effect
+        entry.target.classList.add("reveal-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.05,
+    rootMargin: "0px 0px -20px 0px"
+  });
+
+  cards.forEach((card) => observer.observe(card));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   refreshCartBadge();
   initMobileNav();
   initNavbarUser();
+  observeScrollReveal();
 });

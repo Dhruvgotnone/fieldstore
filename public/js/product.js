@@ -237,6 +237,7 @@ async function loadRelated(p) {
         showToast(added ? "Added to wishlist" : "Removed from wishlist", "success");
       });
     });
+    observeScrollReveal();
   } catch {
     section.style.display = "none";
   }
