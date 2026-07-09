@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Account — Fieldstore</title>
+<meta name="description" content="Manage your Fieldstore account details and order history." />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <nav class="mobile-nav-drawer">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">✕</button>
+    <a href="/" class="mobile-nav-link"><span class="link-icon">🏠</span> Home</a>
+    <a href="/cart.html" class="mobile-nav-link"><span class="link-icon">🛒</span> Cart</a>
+  </nav>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="dot" aria-hidden="true"></span>Fieldstore</a>
+    
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link-item">Home</a></li>
+      <li class="categories-dropdown">
+        <a href="#" class="nav-link-item">Categories ▾</a>
+        <div class="dropdown-menu">
+          <a href="/?category=Bags" class="dropdown-item">Bags</a>
+          <a href="/?category=Electronics" class="dropdown-item">Electronics</a>
+          <a href="/?category=Apparel" class="dropdown-item">Apparel</a>
+          <a href="/?category=Footwear" class="dropdown-item">Footwear</a>
+          <a href="/?category=Home%20%26%20Kitchen" class="dropdown-item">Home & Kitchen</a>
+        </div>
+      </li>
+    </ul>
+
+    <div class="header-actions">
+      <div id="navUserArea">
+        <!-- Rendered dynamically -->
+      </div>
+      <a href="/cart.html" class="cart-link" aria-label="View cart">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head" style="margin-bottom:20px;">
+    <div class="eyebrow">Dashboard</div>
+    <h1>Welcome, <span id="welcomeName">Guest</span></h1>
+  </div>
+
+  <div class="profile-layout">
+    <!-- Sidebar -->
+    <aside class="profile-sidebar">
+      <nav class="profile-nav">
+        <button class="profile-nav-btn active" data-target="sectionDetails">
+          👤 Account Details
+        </button>
+        <button class="profile-nav-btn" data-target="sectionOrders">
+          📦 Order History
+        </button>
+        <button class="profile-nav-btn" id="profileLogoutBtn" style="color:var(--coral);">
+          🚪 Log Out
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Content Sections -->
+    <div class="profile-content">
+      <!-- Details Section -->
+      <section id="sectionDetails" class="profile-content-section active">
+        <h2>Account Details</h2>
+        <p style="color:var(--ink-soft);margin-bottom:24px;">Manage your profile information and shipping addresses.</p>
+
+        <div class="profile-info-grid">
+          <div class="profile-info-card">
+            <h4>Contact Info</h4>
+            <p><strong>Name:</strong> <span id="profileName">Loading…</span></p>
+            <p><strong>Email:</strong> <span id="profileEmail">Loading…</span></p>
+            <p><strong>Phone:</strong> <span id="profilePhone">Loading…</span></p>
+          </div>
+
+          <div class="profile-info-card">
+            <h4>Default Shipping Address</h4>
+            <p id="profileAddress">Loading…</p>
+            <p><span id="profileCityStateZip">Loading…</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Section -->
+      <section id="sectionOrders" class="profile-content-section">
+        <h2>Order History</h2>
+        <p style="color:var(--ink-soft);margin-bottom:24px;">View your past order invoices and shipping status.</p>
+        <div id="ordersContainer">
+          <p style="color:var(--ink-soft)">Fetching order history…</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" class="logo"><span class="dot"></span>Fieldstore</a>
+      <p>Everyday goods, thoughtfully made. Quality over quantity.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Fieldstore. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

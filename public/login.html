@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Account — Fieldstore</title>
+<meta name="description" content="Log in or register your account at Fieldstore." />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <nav class="mobile-nav-drawer">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">✕</button>
+    <a href="/" class="mobile-nav-link"><span class="link-icon">🏠</span> Home</a>
+    <a href="/cart.html" class="mobile-nav-link"><span class="link-icon">🛒</span> Cart</a>
+  </nav>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="dot" aria-hidden="true"></span>Fieldstore</a>
+    
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link-item">Home</a></li>
+      <li class="categories-dropdown">
+        <a href="#" class="nav-link-item">Categories ▾</a>
+        <div class="dropdown-menu">
+          <a href="/?category=Bags" class="dropdown-item">Bags</a>
+          <a href="/?category=Electronics" class="dropdown-item">Electronics</a>
+          <a href="/?category=Apparel" class="dropdown-item">Apparel</a>
+          <a href="/?category=Footwear" class="dropdown-item">Footwear</a>
+          <a href="/?category=Home%20%26%20Kitchen" class="dropdown-item">Home & Kitchen</a>
+        </div>
+      </li>
+    </ul>
+
+    <div class="header-actions">
+      <div id="navUserArea">
+        <a href="/login.html" class="btn btn-sm btn-outline active" style="font-size:13px;padding:6px 14px;border-radius:var(--radius-full);">Log In</a>
+      </div>
+      <a href="/cart.html" class="cart-link" aria-label="View cart">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="formLogin">Log In</button>
+        <button class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="formRegister">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="formLogin" class="auth-form active" novalidate>
+        <div class="field full">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field full">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:20px;">
+          Log In →
+        </button>
+        <div style="font-size:12px;color:var(--ink-muted);text-align:center;margin-top:16px;">
+          Demo credentials: <strong style="font-family:'IBM Plex Mono',monospace;">user@fieldstore.com</strong> / <strong style="font-family:'IBM Plex Mono',monospace;">password123</strong>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="formRegister" class="auth-form" novalidate>
+        <div class="field full">
+          <label for="regName">Full name</label>
+          <input type="text" id="regName" required placeholder="Dhruv Sharma" />
+        </div>
+        <div class="field full">
+          <label for="regEmail">Email address</label>
+          <input type="email" id="regEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field full">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" required placeholder="••••••••" />
+        </div>
+        <div class="field full">
+          <label for="regPhone">Phone number</label>
+          <input type="tel" id="regPhone" placeholder="9876543210" maxlength="10" />
+        </div>
+        <div class="field full">
+          <label for="regAddress">Street address</label>
+          <input type="text" id="regAddress" placeholder="123, MG Road" />
+        </div>
+        <div class="form-grid" style="margin-top:0;">
+          <div class="field">
+            <label for="regCity">City</label>
+            <input type="text" id="regCity" placeholder="Mumbai" />
+          </div>
+          <div class="field">
+            <label for="regState">State</label>
+            <input type="text" id="regState" placeholder="Maharashtra" />
+          </div>
+          <div class="field">
+            <label for="regZip">PIN code</label>
+            <input type="text" id="regZip" placeholder="400001" maxlength="6" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:20px;">
+          Create Account →
+        </button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" class="logo"><span class="dot"></span>Fieldstore</a>
+      <p>A small, considered catalog of everyday goods — built to last.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul class="footer-links">
+        <li><a href="/">All Products</a></li>
+        <li><a href="/cart.html">Your Cart</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul class="footer-links">
+        <li><a href="#">Shipping policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Fieldstore. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

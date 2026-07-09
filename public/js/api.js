@@ -74,6 +74,36 @@ const API = {
     if (!res.ok) throw new Error("Order not found.");
     return res.json();
   },
+  async login(email, password) {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Login failed.");
+    return data;
+  },
+  async register(payload) {
+    const res = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Registration failed.");
+    return data;
+  },
+  async logout() {
+    const res = await fetch("/api/auth/logout", { method: "POST" });
+    if (!res.ok) throw new Error("Logout failed.");
+    return res.json();
+  },
+  async getMe() {
+    const res = await fetch("/api/auth/me");
+    if (!res.ok) return null;
+    return res.json();
+  },
 };
 
 // ─── Formatting helpers ───────────────────────────────────────────────────────
@@ -188,7 +218,45 @@ function initMobileNav() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeFn(); });
 }
 
+async function initNavbarUser() {
+  const container = document.getElementById("navUserArea");
+  if (!container) return;
+
+  try {
+    const data = await API.getMe();
+    if (data && data.user) {
+      const u = data.user;
+      const initials = u.name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
+      container.innerHTML = `
+        <div class="nav-user-dropdown">
+          <button class="nav-user-toggle" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar-placeholder">${initials}</span>
+            <span style="max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${u.name.split(" ")[0]}</span> ▾
+          </button>
+          <div class="dropdown-menu">
+            <a href="/profile.html" class="dropdown-item">My Account</a>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="logoutBtn" style="color:var(--coral);">Log Out</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+        try {
+          await API.logout();
+          showToast("Logged out successfully", "success");
+          setTimeout(() => window.location.href = "/", 1000);
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+    }
+  } catch (e) {
+    console.error("Error checking auth state:", e);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   refreshCartBadge();
   initMobileNav();
+  initNavbarUser();
 });

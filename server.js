@@ -8,6 +8,7 @@ const rateLimit = require("express-rate-limit");
 const productsRouter = require("./routes/products");
 const cartRouter = require("./routes/cart");
 const ordersRouter = require("./routes/orders");
+const authRouter = require("./routes/auth");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -81,6 +82,7 @@ app.use("/api", apiLimiter);
 app.use("/api/products", productsRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/orders", orderLimiter, ordersRouter);
+app.use("/api/auth", authRouter);
 
 // ─── Health check ─────────────────────────────────────────────────────────────
 app.get("/api/health", (req, res) =>

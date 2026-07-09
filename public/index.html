@@ -29,11 +29,31 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="logo"><span class="dot" aria-hidden="true"></span>Fieldstore</a>
+    
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link-item active">Home</a></li>
+      <li class="categories-dropdown">
+        <a href="#" class="nav-link-item">Categories ▾</a>
+        <div class="dropdown-menu">
+          <a href="/?category=Bags" class="dropdown-item">Bags</a>
+          <a href="/?category=Electronics" class="dropdown-item">Electronics</a>
+          <a href="/?category=Apparel" class="dropdown-item">Apparel</a>
+          <a href="/?category=Footwear" class="dropdown-item">Footwear</a>
+          <a href="/?category=Home%20%26%20Kitchen" class="dropdown-item">Home & Kitchen</a>
+        </div>
+      </li>
+    </ul>
+
     <div class="header-actions">
       <div class="search-box" role="search">
         <span class="search-icon" aria-hidden="true">🔍</span>
         <input type="text" id="searchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off" />
       </div>
+      
+      <div id="navUserArea">
+        <a href="/login.html" class="btn btn-sm btn-outline" style="font-size:13px;padding:6px 14px;border-radius:var(--radius-full);">Log In</a>
+      </div>
+
       <a href="/cart.html" class="cart-link" id="cartBtn" aria-label="View cart">
         <span class="cart-icon" aria-hidden="true">🛒</span>
         Cart <span class="cart-count" id="cartCount">0</span>
